@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Casarão Downtown – Day Use Premium no Carnaval de Olinda">
-  <meta property="og:description" content="Day Use Premium no Mirante São Francisco (Casa dos Leões), a 200 metros da folia. Full Open Bar, shows ao vivo, conforto e segurança. Evento 18+.">
+  <meta property="og:description" content="Day Use Premium no Mirante São Francisco (Casa dos Leões), a 250 metros da folia. Full Open Bar, shows ao vivo, conforto e segurança. Evento 18+.">
   <!-- IMAGEM OG: atualizar para o domínio definitivo quando publicado -->
   <meta property="og:image" content="https://eduardoklein.github.io/casarao-downtown/assets/og-casarao-downtown.jpg">
   <meta property="og:image:width" content="1200">
@@ -135,14 +135,14 @@
           type="button"
           class="music-toggle"
           id="music-toggle"
-          aria-label="Abrir player de música"
-          aria-expanded="false"
-          aria-controls="music-panel"
+          aria-label="Tocar música"
+          aria-pressed="false"
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 18V5l12-2v13"></path>
-            <circle cx="6" cy="18" r="3"></circle>
-            <circle cx="18" cy="16" r="3"></circle>
+          <svg class="music-toggle__icon music-toggle__icon--play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z"></path>
+          </svg>
+          <svg class="music-toggle__icon music-toggle__icon--pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M7 5h4v14H7zM13 5h4v14h-4z"></path>
           </svg>
         </button>
         <a href="https://www.evenyx.com/casarao-downtown-day-use-olinda" target="_blank" rel="noopener" class="btn btn--primary btn--sm header-cta">Ingressos</a>
@@ -161,16 +161,9 @@
       </div>
     </div>
 
-    <!-- Player de música (Spotify): só carrega ao abrir pela primeira vez -->
-    <div class="music-panel" id="music-panel" role="region" aria-label="Player de música">
-      <iframe
-        title="Música do Casarão Downtown no Spotify"
-        data-src="https://open.spotify.com/embed/track/3WoC9zcI8oXpX5JyxgA5jK?utm_source=generator"
-        width="100%"
-        height="152"
-        frameborder="0"
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-      ></iframe>
+    <!-- Player de música (Spotify): invisível, controlado só pelo botão play/pause -->
+    <div class="music-engine" aria-hidden="true">
+      <div id="music-embed"></div>
     </div>
 
     <!-- Drawer mobile -->
@@ -182,7 +175,7 @@
           <li><a href="#lineup" class="mobile-drawer__link">Line-up 2027</a></li>
           <li><a href="#casarao" class="mobile-drawer__link">Mirante São Francisco</a></li>
           <li><a href="#videos" class="mobile-drawer__link">Vídeos</a></li>
-          <li><a href="#localizacao" class="mobile-drawer__link">Localização (200m)</a></li>
+          <li><a href="#localizacao" class="mobile-drawer__link">Localização (250m)</a></li>
           <li><a href="#estrutura" class="mobile-drawer__link">O Day Use Oferece</a></li>
           <li><a href="#open-bar" class="mobile-drawer__link">Open Bar &amp; Alimentação</a></li>
           <li><a href="#comunicado" class="mobile-drawer__link">Comunicado 18+</a></li>
@@ -299,13 +292,13 @@
 
           <div class="split-grid__media" data-reveal>
             <div class="history-media-stack">
-              <!-- IMAGEM: logomarca oficial acima das duas fotos históricas do Pub -->
+              <!-- IMAGEM: evolução da marca Downtown Pub (1997–2027) -->
               <img
-                src="assets/logo-casarao-downtown-light.png"
-                alt="Logomarca oficial do Casarão Downtown"
-                class="section-brand-logo section-brand-logo--history"
-                width="1024"
-                height="900"
+                src="assets/downtown-pub-evolucao.jpg"
+                alt="Evolução da marca Downtown Pub: três versões do logotipo, 30 anos, 1997 a 2027 – três décadas de música, amigos e histórias"
+                class="pub-evolution"
+                width="1600"
+                height="1600"
                 loading="lazy"
                 decoding="async"
               >
@@ -358,10 +351,10 @@
 
             <div class="prose prose--lead">
               <p>
-                Neste Carnaval, o Downtown vem com tudo! Além do tradicional <strong>Camarote Galo Downtown</strong>, no Galo da Madrugada, lança um <strong>Day Use Premium</strong> voltado para um público adulto e exigente, que busca exclusividade e experiências diferenciadas.
+                Neste Carnaval, o Downtown vem com tudo! Além do tradicional <strong>Camarote Galo Downtown</strong>, no Galo da Madrugada, lança um <strong>Day Use Premium</strong> voltado para um público adulto e exigente, que busca experiências diferenciadas.
               </p>
               <p>
-                Um espaço especial, com <strong>OPEN BAR completo</strong>, <strong>shows ao vivo</strong> e uma estrutura cuidadosamente planejada para que os foliões aproveitem a festa com muita animação, conforto, segurança e tranquilidade.
+                Um espaço especial, com <strong>OPEN BAR completo</strong>, <strong>shows ao vivo</strong> e uma estrutura cuidadosamente planejada para que os foliões aproveitem a festa com muita animação, conforto, segurança e exclusividade.
               </p>
             </div>
           </div>
@@ -406,157 +399,22 @@
     ======================================================================== -->
     <section class="section lineup-section" id="lineup">
       <div class="container">
-        <div class="festival-poster" data-reveal>
-          <svg class="festival-poster__decor" viewBox="0 0 1100 620" fill="none" preserveAspectRatio="none" aria-hidden="true">
-            <path class="serpentina serpentina--1" d="M-20 75 C 85 15, 165 110, 265 45" stroke="#FF7A00" stroke-width="5" stroke-linecap="round" stroke-opacity="0.48" />
-            <path class="serpentina serpentina--2" d="M840 35 C 940 105, 1020 20, 1120 85" stroke="#A855F7" stroke-width="5" stroke-linecap="round" stroke-opacity="0.45" />
-            <circle class="confetti-shape confetti-shape--1" cx="95" cy="145" r="5" fill="#FFD000" fill-opacity="0.65" />
-            <circle class="confetti-shape confetti-shape--2" cx="1010" cy="140" r="5" fill="#00D084" fill-opacity="0.65" />
-          </svg>
-          <header class="festival-poster__header">
-            <div class="festival-poster__masthead">
-              <!-- LOGO ESQUERDA: logomarca oficial no cartaz do Line-up -->
-              <img
-                src="assets/logo-casarao-downtown.png"
-                alt="Logo Casarão Downtown"
-                class="festival-poster__logo festival-poster__logo--left"
-                width="1024"
-                height="900"
-                loading="lazy"
-                decoding="async"
-              >
-
-              <div class="festival-poster__center">
-                <div class="section-tag">
-                  <span class="section-tag__dot section-tag__dot--yellow" aria-hidden="true"></span>
-                  <span class="section-tag__dot section-tag__dot--red" aria-hidden="true"></span>
-                  <span class="section-tag__dot section-tag__dot--green" aria-hidden="true"></span>
-                  <span class="section-tag__dot section-tag__dot--blue" aria-hidden="true"></span>
-                  <span>Programação Oficial • Carnaval de Olinda</span>
-                </div>
-
-                <h2 class="festival-poster__title">LINE-UP 2027</h2>
-                <p class="festival-poster__dates">06 a 09 de fevereiro de 2027 • 9h às 17h</p>
-              </div>
-
-              <!-- LOGO DIREITA: logomarca oficial espelhada no topo direito -->
-              <img
-                src="assets/logo-casarao-downtown.png"
-                alt=""
-                aria-hidden="true"
-                class="festival-poster__logo festival-poster__logo--right"
-                width="1024"
-                height="900"
-                loading="lazy"
-                decoding="async"
-              >
-            </div>
-
-            <div class="lineup-filters" role="group" aria-label="Filtrar programação por dia">
-              <button type="button" class="lineup-filter-btn" data-lineup-filter="all" aria-pressed="true">Todos os dias</button>
-              <button type="button" class="lineup-filter-btn" data-lineup-filter="sabado" aria-pressed="false">06/FEV · Sáb</button>
-              <button type="button" class="lineup-filter-btn" data-lineup-filter="domingo" aria-pressed="false">07/FEV · Dom</button>
-              <button type="button" class="lineup-filter-btn" data-lineup-filter="segunda" aria-pressed="false">08/FEV · Seg</button>
-              <button type="button" class="lineup-filter-btn" data-lineup-filter="terca" aria-pressed="false">09/FEV · Ter</button>
-            </div>
-          </header>
-
-          <div class="lineup-grid" id="lineup-grid">
-            <article class="lineup-day lineup-day--sabado" data-day="sabado">
-              <div class="lineup-day__header">
-                <span class="lineup-day__date">06/FEV</span>
-                <h3 class="lineup-day__name">SÁBADO</h3>
-              </div>
-              <ol class="lineup-slots">
-                <li class="lineup-slot">
-                  <time class="lineup-slot__time">10h às 12h</time>
-                  <span class="lineup-slot__artist">WAGNER GUINÉ</span>
-                </li>
-                <li class="lineup-slot">
-                  <time class="lineup-slot__time">12h30 às 14h30</time>
-                  <span class="lineup-slot__artist">QUARENTA +</span>
-                </li>
-                <li class="lineup-slot">
-                  <time class="lineup-slot__time">15h às 17h</time>
-                  <span class="lineup-slot__artist">D’BRECK</span>
-                </li>
-              </ol>
-            </article>
-
-            <article class="lineup-day lineup-day--domingo" data-day="domingo">
-              <div class="lineup-day__header">
-                <span class="lineup-day__date">07/FEV</span>
-                <h3 class="lineup-day__name">DOMINGO</h3>
-              </div>
-              <ol class="lineup-slots">
-                <li class="lineup-slot">
-                  <time class="lineup-slot__time">10h às 12h</time>
-                  <span class="lineup-slot__artist">FAROFA S/A</span>
-                </li>
-                <li class="lineup-slot">
-                  <time class="lineup-slot__time">12h30 às 14h30</time>
-                  <span class="lineup-slot__artist">BLOQUINHO ANABELA</span>
-                </li>
-                <li class="lineup-slot">
-                  <time class="lineup-slot__time">15h às 17h</time>
-                  <span class="lineup-slot__artist">BATUKETU</span>
-                </li>
-              </ol>
-            </article>
-
-            <article class="lineup-day lineup-day--segunda" data-day="segunda">
-              <div class="lineup-day__header">
-                <span class="lineup-day__date">08/FEV</span>
-                <h3 class="lineup-day__name">SEGUNDA</h3>
-              </div>
-              <ol class="lineup-slots">
-                <li class="lineup-slot">
-                  <time class="lineup-slot__time">10h às 12h</time>
-                  <span class="lineup-slot__artist">DE CARA COM O SAMBA</span>
-                </li>
-                <li class="lineup-slot">
-                  <time class="lineup-slot__time">12h30 às 14h30</time>
-                  <span class="lineup-slot__artist">ED CARLOS</span>
-                </li>
-                <li class="lineup-slot">
-                  <time class="lineup-slot__time">15h às 17h</time>
-                  <span class="lineup-slot__artist">SAMBÃO DO ZÉ PRETINHO</span>
-                </li>
-              </ol>
-            </article>
-
-            <article class="lineup-day lineup-day--terca" data-day="terca">
-              <div class="lineup-day__header">
-                <span class="lineup-day__date">09/FEV</span>
-                <h3 class="lineup-day__name">TERÇA</h3>
-              </div>
-              <ol class="lineup-slots">
-                <li class="lineup-slot">
-                  <time class="lineup-slot__time">10h às 12h</time>
-                  <span class="lineup-slot__artist">MARQUINHO BALADA</span>
-                </li>
-                <li class="lineup-slot">
-                  <time class="lineup-slot__time">12h30 às 14h30</time>
-                  <span class="lineup-slot__artist">FARINGES DA PAIXÃO</span>
-                </li>
-                <li class="lineup-slot">
-                  <time class="lineup-slot__time">15h às 17h</time>
-                  <span class="lineup-slot__artist">ESCOLA DE SAMBA PRETO VELHO</span>
-                </li>
-              </ol>
-            </article>
-          </div>
-
-          <div class="lineup-extra">
-            <span class="lineup-extra__label">E mais no comando da pista:</span>
-            <span class="lineup-extra__artist">DJ SAPO</span>
-          </div>
-
-          <footer class="festival-poster__footer">
-            <div class="festival-poster__meta">
-              <strong>FULL OPEN BAR PREMIUM</strong>
-              <span>Ingressos sem taxa • evenyx.com</span>
-            </div>
+        <div class="art-block" data-reveal>
+          <h2 class="sr-only">LINE-UP 2027</h2>
+          <!-- ARTE: line-up oficial (vertical no celular, horizontal no notebook) -->
+          <picture>
+            <source media="(max-width: 700px)" srcset="assets/lineup-2027-vertical.jpg" width="910" height="1600">
+            <img
+              src="assets/lineup-2027-horizontal.jpg"
+              alt="Line-up 2027, de 06 a 09 de fevereiro, das 9h às 17h. Sábado: Wagner Guiné, Quarenta +, D’Breck. Domingo: Farofa S/A, Bloquinho Anabela, Batuketu. Segunda: De Cara com o Samba, Ed Carlos, Sambão do Zé Pretinho. Terça: Marquinho Balada, Faringes da Paixão, Escola de Samba Preto Velho. Full Open Bar Premium. Ingressos sem taxa em evenyx.com"
+              class="art-block__img"
+              width="1600"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            >
+          </picture>
+          <div class="art-block__cta">
             <a href="https://www.evenyx.com/casarao-downtown-day-use-olinda" target="_blank" rel="noopener" class="btn btn--primary">
               Garanta seu ingresso
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -564,7 +422,7 @@
                 <path d="m12 5 7 7-7 7"></path>
               </svg>
             </a>
-          </footer>
+          </div>
         </div>
       </div>
     </section>
@@ -572,7 +430,7 @@
     <div class="estandarte-divider" aria-hidden="true"></div>
 
     <!-- =======================================================================
-         3. CASARÃO DOWNTOWN MIRANTE SÃO FRANCISCO: CHARME E TRADIÇÃO
+         3. CASARÃO DOWNTOWN: CHARME E TRADIÇÃO
     ======================================================================== -->
     <section class="section section--surface" id="casarao">
       <div class="container">
@@ -587,13 +445,16 @@
             loading="lazy"
             decoding="async"
           >
-          <h2 class="section__title">CASARÃO DOWNTOWN MIRANTE SÃO FRANCISCO: CHARME E TRADIÇÃO</h2>
+          <h2 class="section__title">CASARÃO DOWNTOWN: CHARME E TRADIÇÃO</h2>
           <div class="prose prose--wide">
             <p>
-              O <strong>Mirante São Francisco</strong>, também conhecido como <strong>Casa dos Leões</strong>, está localizado na Rua São Francisco, próximo ao Hotel Sete Colinas. Foi nesse cenário que escolhemos instalar o Casarão Downtown: um Day Use Premium em uma casa centenária, charmosa e repleta de histórias, que a transformaram, inclusive, em um dos pontos turísticos de Olinda.
+              O Downtown escolheu o <strong>Mirante São Francisco</strong>, também conhecido como <strong>Casa dos Leões</strong>, localizado na Rua São Francisco, 141, próximo ao Hotel Sete Colinas, para receber seu Day Use Premium.
             </p>
             <p>
-              Um espaço com inúmeras vantagens, que promete mudar a maneira de curtir o Carnaval no <strong>Sítio Histórico de Olinda</strong>.
+              Um cenário perfeito, em uma casa centenária, charmosa e repleta de histórias, que se tornou, inclusive, um dos pontos turísticos de Olinda.
+            </p>
+            <p>
+              É nesse espaço, com tantos atrativos, que o Casarão Downtown vai funcionar, oferecendo uma maneira diferenciada de curtir o Carnaval no <strong>Sítio Histórico</strong> em grande estilo.
             </p>
           </div>
         </div>
@@ -834,7 +695,7 @@
               decoding="async"
             >
             <div class="distance-card">
-              <span class="distance-card__value" data-count-target="200" data-count-suffix=" metros">200 metros</span>
+              <span class="distance-card__value" data-count-target="250" data-count-suffix=" metros">250 metros</span>
               <span class="distance-card__caption">do início das ruas do Bonfim e Prudente de Morais</span>
             </div>
 
@@ -845,7 +706,7 @@
                 Com localização estratégica e privilegiada, o Casarão Downtown oferece uma alternativa às grandes aglomerações, facilitando tanto a chegada quanto a saída, além de proporcionar fácil acesso aos principais polos do Carnaval.
               </p>
               <p>
-                A apenas <strong>200 metros</strong> do início das ruas do Bonfim e Prudente de Morais, está próximo dos principais focos de animação do Sítio Histórico, mas distante o suficiente para garantir conforto, exclusividade, segurança e mobilidade aos foliões mais exigentes.
+                A apenas <strong>250 metros</strong> do início das ruas do Bonfim e Prudente de Morais, está próximo dos maiores focos de animação do Sítio Histórico, mas distante o suficiente para garantir conforto, exclusividade, segurança e mobilidade aos foliões mais exigentes.
               </p>
             </div>
           </div>
@@ -899,7 +760,20 @@
           <h2 class="section__title">O DAY USE OFERECE:</h2>
         </div>
 
-        <ul class="amenities-grid" data-reveal>
+        <!-- ARTE horizontal (notebook). No celular segue a grade em HTML até existir a arte vertical. -->
+        <div class="art-block art-block--desktop-only" data-reveal>
+          <img
+            src="assets/day-use-oferece-horizontal.jpg"
+            alt="O Day Use oferece: Open Bar Premium, Praça de Alimentação (paga), Shows ao vivo, Banheiros químicos, Espaços de descanso, Lounge, Posto médico, Segurança privada e Bombeiro civil"
+            class="art-block__img"
+            width="1600"
+            height="900"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+
+        <ul class="amenities-grid amenities-grid--mobile-only" data-reveal>
           <li class="amenity-card">
             <span class="amenity-card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1007,40 +881,18 @@
     ======================================================================== -->
     <section class="section section--deep" id="open-bar">
       <div class="container">
-        <div class="section-header section-header--center" data-reveal>
-          <img
-            src="assets/logo-casarao-downtown.png"
-            alt=""
-            aria-hidden="true"
-            class="section-brand-mark section-brand-mark--center"
-            width="1024"
-            height="900"
-            loading="lazy"
-            decoding="async"
-          >
-        </div>
-
         <div class="bar-menu-stack">
-          <div class="bar-menu-card" data-reveal>
-            <div class="bar-menu-card__header">
-              <span class="bar-menu-card__ornament" aria-hidden="true"></span>
-              <span class="bar-menu-card__kicker">FULL OPEN BAR</span>
-              <span class="bar-menu-card__ornament" aria-hidden="true"></span>
-            </div>
-
-            <ul class="bar-menu-list" aria-label="Bebidas do Open Bar">
-              <li class="bar-menu-list__item"><span>Cerveja Amstel</span></li>
-              <li class="bar-menu-list__item"><span>Whisky Chivas</span></li>
-              <li class="bar-menu-list__item"><span>Vodka Absolut</span></li>
-              <li class="bar-menu-list__item"><span>Gin Beefeater</span></li>
-              <li class="bar-menu-list__item"><span>Pitu Gold</span></li>
-              <li class="bar-menu-list__item"><span>Drinks</span></li>
-              <li class="bar-menu-list__item"><span>Caipirinhas</span></li>
-              <li class="bar-menu-list__item"><span>Espumante</span></li>
-              <li class="bar-menu-list__item"><span>Aperol Spritz</span></li>
-              <li class="bar-menu-list__item"><span>Refrigerantes</span></li>
-              <li class="bar-menu-list__item"><span>Água</span></li>
-            </ul>
+          <!-- ARTE: Open Bar Premium (serve para notebook e celular) -->
+          <div class="art-block art-block--open-bar" data-reveal>
+            <img
+              src="assets/open-bar-premium.jpg"
+              alt="Open Bar Premium: Beefeater, Chivas, Absolut, espumantes Salton, Aperol, Pitú, Heineken, Amstel, Fanta, Sprite, Coca-Cola e água. Seu Carnaval com Open Bar Premium de verdade! Full Open Bar Premium"
+              class="art-block__img"
+              width="1210"
+              height="941"
+              loading="lazy"
+              decoding="async"
+            >
           </div>
 
           <!-- Aviso bem visível sobre a alimentação -->

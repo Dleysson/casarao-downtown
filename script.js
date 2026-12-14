@@ -645,39 +645,60 @@ document.documentElement.classList.add('js-ready');
 })();
 
 /* ============================================================================
-   PLAYER DE MÚSICA (SPOTIFY) NO CABEÇALHO
+   PLAYER DE MÚSICA (SPOTIFY) — apenas botão play/pause, em loop contínuo
 ============================================================================ */
 (() => {
   'use strict';
   const toggle = document.getElementById('music-toggle');
-  const panel = document.getElementById('music-panel');
-  if (!toggle || !panel) return;
+  const target = document.getElementById('music-embed');
+  if (!toggle || !target) return;
 
-  const frame = panel.querySelector('iframe');
-  let loaded = false;
+  const TRACK_URI = 'spotify:track:3WoC9zcI8oXpX5JyxgA5jK';
+  let controller = null;
+  let playing = false;
+  let wantPlay = false;
 
-  const setOpen = (open) => {
-    if (open && !loaded) {
-      frame.src = frame.dataset.src;
-      loaded = true;
-    }
-    panel.classList.toggle('is-open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Fechar player de música' : 'Abrir player de música');
+  const render = () => {
+    toggle.setAttribute('aria-pressed', String(playing));
+    toggle.setAttribute('aria-label', playing ? 'Pausar música' : 'Tocar música');
   };
 
-  toggle.addEventListener('click', () => setOpen(!panel.classList.contains('is-open')));
+  window.onSpotifyIframeApiReady = (IFrameAPI) => {
+    IFrameAPI.createController(target, { uri: TRACK_URI, width: 300, height: 80 }, (ctrl) => {
+      controller = ctrl;
+      controller.addListener('playback_update', (event) => {
+        const { isPaused, position, duration } = event.data;
+        playing = !isPaused;
+        render();
+        // Fim da faixa: recomeça sozinho para a música não parar.
+        if (isPaused && duration > 0 && position >= duration - 500 && wantPlay) {
+          controller.seek(0);
+          controller.resume();
+        }
+      });
+      if (wantPlay) controller.togglePlay();
+    });
+  };
 
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && panel.classList.contains('is-open')) {
-      setOpen(false);
-      toggle.focus();
-    }
-  });
+  let scriptRequested = false;
+  const loadApi = () => {
+    if (scriptRequested) return;
+    scriptRequested = true;
+    const tag = document.createElement('script');
+    tag.src = 'https://open.spotify.com/embed/iframe-api/v1';
+    tag.async = true;
+    document.body.appendChild(tag);
+  };
 
-  document.addEventListener('click', (event) => {
-    if (panel.classList.contains('is-open') && !panel.contains(event.target) && !toggle.contains(event.target)) {
-      setOpen(false);
+  toggle.addEventListener('click', () => {
+    wantPlay = !wantPlay;
+    playing = wantPlay;
+    render();
+    if (!controller) {
+      loadApi();
+      return;
     }
+    if (wantPlay) controller.resume();
+    else controller.pause();
   });
 })();

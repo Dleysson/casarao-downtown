@@ -718,42 +718,31 @@ section[id] {
   transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
-.music-toggle[aria-expanded='true'] {
+.music-toggle[aria-pressed='true'] {
   background: rgba(255, 212, 38, 0.18);
   color: var(--color-gold-light);
 }
 
-/* Fica carregado e fechado com visibility: a música continua tocando ao fechar o painel. */
-.music-panel {
-  position: absolute;
-  top: 100%;
-  right: var(--container-pad);
-  width: min(352px, calc(100vw - 2 * var(--container-pad)));
-  margin-top: var(--space-2);
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-6px);
-  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), visibility 180ms;
+.music-toggle__icon--pause {
+  display: none;
 }
 
-.music-panel.is-open {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
+.music-toggle[aria-pressed='true'] .music-toggle__icon--play {
+  display: none;
 }
 
-.music-panel iframe {
+.music-toggle[aria-pressed='true'] .music-toggle__icon--pause {
   display: block;
-  border: 0;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .music-panel {
-    transition: none;
-  }
+/* Embed do Spotify fica renderizado, mas invisível: só o botão aparece. */
+.music-engine {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .header-cta {
@@ -3035,6 +3024,57 @@ section[id] {
   }
 
   .nav-toggle {
+    display: none;
+  }
+}
+
+
+/* ===== Artes oficiais (Line-up, Day Use oferece) e evolução da marca ===== */
+.pub-evolution {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md, 12px);
+  background: #f7f7f5;
+}
+
+.art-block {
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+.art-block__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md, 12px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+}
+
+.art-block picture {
+  display: block;
+}
+
+.art-block__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-4, 24px);
+}
+
+@media (max-width: 700px) {
+  .art-block {
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 768px) {
+  .art-block--desktop-only {
+    display: none;
+  }
+}
+
+@media (min-width: 769px) {
+  .amenities-grid--mobile-only {
     display: none;
   }
 }
