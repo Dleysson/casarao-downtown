@@ -3078,3 +3078,14 @@ section[id] {
     display: none;
   }
 }
+
+/* Notebook: a arte já traz logo e título; o cabeçalho em HTML só aparece no celular */
+@media (min-width: 769px) {
+  .section-header--mobile-only {
+    display: none;
+  }
+}
+
+.art-block--open-bar {
+  max-width: 760px;
+}
