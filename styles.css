@@ -1040,7 +1040,7 @@ section[id] {
 .hero__logo {
   position: relative;
   z-index: 1;
-  width: clamp(230px, 34vw, 430px);
+  width: clamp(170px, 25vw, 320px);
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.52));
