@@ -1575,6 +1575,7 @@ section[id] {
 
 .reel-card--red::before { background: var(--color-frevo-red); }
 .reel-card--green::before { background: var(--color-frevo-green); }
+.reel-card--blue::before { background: var(--color-frevo-blue); }
 
 @media (hover: hover) and (pointer: fine) {
   .reel-card:hover {
